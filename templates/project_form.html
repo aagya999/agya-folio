@@ -1,0 +1,94 @@
+<!-- ==========================================================================
+     project_form.html — Create / Edit Project Form
+     Shared template: shows empty form for new, pre-filled for edit
+     ========================================================================== -->
+{% extends 'base.html' %}
+{% block title %}
+    {{ 'Edit Project' if project else 'New Project' }} — Agya Mishra
+{% endblock %}
+
+{% block content %}
+<!-- Page Header -->
+<div class="page-header">
+    <h1>
+        <i class="bi bi-{% if project %}pencil-square{% else %}plus-circle-fill{% endif %} me-2"></i>
+        {{ 'Edit Project' if project else 'Add New Project' }}
+    </h1>
+    <p>{{ 'Update the project details below.' if project else 'Fill in the details to add a new project.' }}</p>
+</div>
+
+<section class="section">
+    <div class="container">
+        <div class="form-card">
+            <form method="POST"
+                  action="{{ url_for('edit_project', project_id=project.id) if project else url_for('new_project') }}"
+                  enctype="multipart/form-data">
+
+                <!-- Project Title -->
+                <div class="mb-3">
+                    <label for="title" class="form-label">
+                        <i class="bi bi-type-h1 me-1"></i>Project Title
+                    </label>
+                    <input type="text" class="form-control" id="title"
+                           name="title" placeholder="e.g. E-Commerce Website"
+                           value="{{ project.title if project else '' }}"
+                           required>
+                </div>
+
+                <!-- Project Description -->
+                <div class="mb-3">
+                    <label for="description" class="form-label">
+                        <i class="bi bi-card-text me-1"></i>Description
+                    </label>
+                    <textarea class="form-control" id="description"
+                              name="description" rows="4"
+                              placeholder="Describe the project..."
+                              required>{{ project.description if project else '' }}</textarea>
+                </div>
+
+                <!-- Project Link -->
+                <div class="mb-3">
+                    <label for="link" class="form-label">
+                        <i class="bi bi-link-45deg me-1"></i>Project URL
+                        <small class="text-muted">(optional)</small>
+                    </label>
+                    <input type="url" class="form-control" id="link"
+                           name="link" placeholder="https://example.com"
+                           value="{{ project.link if project else '' }}">
+                </div>
+
+                <!-- Project Image -->
+                <div class="mb-4">
+                    <label for="image" class="form-label">
+                        <i class="bi bi-image me-1"></i>Project Image
+                        <small class="text-muted">(png, jpg, jpeg, gif, webp — max 4MB)</small>
+                    </label>
+                    <input type="file" class="form-control" id="image"
+                           name="image" accept=".png,.jpg,.jpeg,.gif,.webp">
+
+                    {% if project and project.image_filename %}
+                    <div class="mt-3">
+                        <p class="text-muted small mb-1">Current image:</p>
+                        <img src="{{ url_for('static', filename='uploads/' + project.image_filename) }}"
+                             alt="{{ project.title }}"
+                             style="max-height:150px;border-radius:10px;border:2px solid #e2e2ef;">
+                    </div>
+                    {% endif %}
+                </div>
+
+                <!-- Buttons -->
+                <div class="d-flex gap-2">
+                    <button type="submit" class="btn btn-gradient flex-grow-1">
+                        <i class="bi bi-check-lg me-1"></i>
+                        {{ 'Update Project' if project else 'Create Project' }}
+                    </button>
+                    <a href="{{ url_for('dashboard') }}"
+                       class="btn btn-outline-secondary">
+                        <i class="bi bi-arrow-left me-1"></i>Cancel
+                    </a>
+                </div>
+            </form>
+        </div>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,93 @@
+<!-- ==========================================================================
+     portfolio.html — Portfolio Page with Search Bar
+     Displays project cards with search/filter functionality
+     ========================================================================== -->
+{% extends 'base.html' %}
+{% block title %}Portfolio — Agya Mishra{% endblock %}
+
+{% block content %}
+<!-- Page Header -->
+<div class="page-header">
+    <h1><i class="bi bi-grid-fill me-2"></i>My Portfolio</h1>
+    <p>Explore the projects I've worked on.</p>
+</div>
+
+<section class="section">
+    <div class="container">
+
+        <!-- ==================== SEARCH BAR ==================== -->
+        <form method="GET" action="{{ url_for('portfolio') }}" class="search-bar">
+            <div class="input-group">
+                <input type="text" name="q" class="form-control"
+                       placeholder="Search projects by title..."
+                       value="{{ query }}" aria-label="Search projects">
+                <button class="btn btn-gradient" type="submit">
+                    <i class="bi bi-search me-1"></i>Search
+                </button>
+            </div>
+        </form>
+
+        <!-- Search result indicator -->
+        {% if query %}
+        <div class="text-center mb-4">
+            <span class="badge bg-secondary px-3 py-2">
+                <i class="bi bi-funnel-fill me-1"></i>
+                Showing results for "<strong>{{ query }}</strong>"
+                &mdash; {{ projects|length }} found
+            </span>
+            <a href="{{ url_for('portfolio') }}" class="ms-2 text-decoration-none small">
+                <i class="bi bi-x-circle me-1"></i>Clear
+            </a>
+        </div>
+        {% endif %}
+
+        <!-- ==================== PROJECT CARDS GRID ==================== -->
+        {% if projects %}
+        <div class="row g-4">
+            {% for project in projects %}
+            <div class="col-md-6 col-lg-4">
+                <div class="card card-project h-100">
+                    <!-- Project Image -->
+                    {% if project.image_filename %}
+                    <img src="{{ url_for('static', filename='uploads/' + project.image_filename) }}"
+                         class="card-img-top" alt="{{ project.title }}">
+                    {% else %}
+                    <div class="img-placeholder">
+                        <i class="bi bi-image me-2"></i>No Image
+                    </div>
+                    {% endif %}
+
+                    <div class="card-body d-flex flex-column">
+                        <h5 class="card-title">{{ project.title }}</h5>
+                        <p class="card-text flex-grow-1">
+                            {{ project.description[:150] }}{% if project.description|length > 150 %}...{% endif %}
+                        </p>
+                        {% if project.link %}
+                        <a href="{{ project.link }}" target="_blank"
+                           class="btn btn-gradient btn-sm mt-2">
+                            <i class="bi bi-box-arrow-up-right me-1"></i>View Project
+                        </a>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <!-- Empty State -->
+        <div class="text-center py-5">
+            <i class="bi bi-folder2-open" style="font-size:4rem;color:#c9c9e3;"></i>
+            <h4 class="mt-3 text-muted">No projects found</h4>
+            <p class="text-muted">
+                {% if query %}
+                    Try a different search term.
+                {% else %}
+                    Projects will appear here once they are added.
+                {% endif %}
+            </p>
+        </div>
+        {% endif %}
+
+    </div>
+</section>
+{% endblock %}

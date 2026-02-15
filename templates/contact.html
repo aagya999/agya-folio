@@ -1,0 +1,58 @@
+<!-- ==========================================================================
+     contact.html — Contact Form Page
+     Visitors can send messages that are saved to the Message table
+     ========================================================================== -->
+{% extends 'base.html' %}
+{% block title %}Contact — Agya Mishra{% endblock %}
+
+{% block content %}
+<!-- Page Header -->
+<div class="page-header">
+    <h1><i class="bi bi-chat-dots-fill me-2"></i>Contact Me</h1>
+    <p>Have a question or want to work together? Drop me a message!</p>
+</div>
+
+<section class="section">
+    <div class="container">
+        <div class="form-card">
+            <form method="POST" action="{{ url_for('contact') }}">
+
+                <!-- Sender Name -->
+                <div class="mb-3">
+                    <label for="name" class="form-label">
+                        <i class="bi bi-person-fill me-1"></i>Your Name
+                    </label>
+                    <input type="text" class="form-control" id="name"
+                           name="name" placeholder="John Doe" required>
+                </div>
+
+                <!-- Email -->
+                <div class="mb-3">
+                    <label for="email" class="form-label">
+                        <i class="bi bi-envelope-fill me-1"></i>Email Address
+                    </label>
+                    <input type="email" class="form-control" id="email"
+                           name="email" placeholder="john@example.com" required>
+                </div>
+
+                <!-- Message Content -->
+                <div class="mb-4">
+                    <label for="content" class="form-label">
+                        <i class="bi bi-chat-left-text-fill me-1"></i>Your Message
+                    </label>
+                    <textarea class="form-control" id="content" name="content"
+                              rows="5" placeholder="Write your message here..."
+                              required></textarea>
+                </div>
+
+                <!-- Submit Button -->
+                <div class="d-grid">
+                    <button type="submit" class="btn btn-gradient">
+                        <i class="bi bi-send-fill me-2"></i>Send Message
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</section>
+{% endblock %}

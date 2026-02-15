@@ -1,0 +1,57 @@
+<!-- ==========================================================================
+     login.html — Admin Login Page
+     Authenticates admin user via Flask-Login
+     ========================================================================== -->
+{% extends 'base.html' %}
+{% block title %}Login — Agya Mishra{% endblock %}
+
+{% block content %}
+<!-- Page Header -->
+<div class="page-header">
+    <h1><i class="bi bi-shield-lock-fill me-2"></i>Admin Login</h1>
+    <p>Sign in to manage your portfolio.</p>
+</div>
+
+<section class="section">
+    <div class="container">
+        <div class="form-card">
+            <form method="POST" action="{{ url_for('login') }}">
+
+                <!-- Username -->
+                <div class="mb-3">
+                    <label for="username" class="form-label">
+                        <i class="bi bi-person-fill me-1"></i>Username
+                    </label>
+                    <input type="text" class="form-control" id="username"
+                           name="username" placeholder="Enter your username"
+                           required autofocus>
+                </div>
+
+                <!-- Password -->
+                <div class="mb-4">
+                    <label for="password" class="form-label">
+                        <i class="bi bi-key-fill me-1"></i>Password
+                    </label>
+                    <input type="password" class="form-control" id="password"
+                           name="password" placeholder="Enter your password"
+                           required>
+                </div>
+
+                <!-- Submit -->
+                <div class="d-grid mb-3">
+                    <button type="submit" class="btn btn-gradient">
+                        <i class="bi bi-box-arrow-in-right me-2"></i>Login
+                    </button>
+                </div>
+
+                <!-- Register Link -->
+                <p class="text-center text-muted mb-0">
+                    Don't have an account?
+                    <a href="{{ url_for('register') }}" class="text-decoration-none fw-semibold"
+                       style="color:var(--primary);">Register here</a>
+                </p>
+            </form>
+        </div>
+    </div>
+</section>
+{% endblock %}

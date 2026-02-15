@@ -1,0 +1,61 @@
+<!-- ==========================================================================
+     about.html — About Page
+     Displays the admin's bio pulled from the database
+     ========================================================================== -->
+{% extends 'base.html' %}
+{% block title %}About — Agya Mishra{% endblock %}
+
+{% block content %}
+<!-- Page Header -->
+<div class="page-header">
+    <h1><i class="bi bi-person-lines-fill me-2"></i>About Me</h1>
+    <p>Get to know me and my journey.</p>
+</div>
+
+<section class="section">
+    <div class="container">
+        <div class="row align-items-center g-5">
+            <!-- Left Column — Avatar / Illustration -->
+            <div class="col-lg-5 text-center">
+                <div style="width:280px;height:280px;margin:0 auto;border-radius:50%;
+                            background:var(--gradient-1);display:flex;align-items:center;
+                            justify-content:center;">
+                    <i class="bi bi-person-fill" style="font-size:8rem;color:#fff;"></i>
+                </div>
+            </div>
+            <!-- Right Column — Bio Content -->
+            <div class="col-lg-7">
+                {% if admin and admin.bio %}
+                <h2 class="fw-bold mb-3">{{ admin.username }}</h2>
+                <p class="text-muted" style="white-space:pre-line;">{{ admin.bio }}</p>
+                {% else %}
+                <h2 class="fw-bold mb-3">Agya Mishra</h2>
+                <p class="text-muted">
+                    I'm a passionate developer who loves building web applications.
+                    My journey in tech started with curiosity and has led me to
+                    create projects that solve real-world problems.
+                </p>
+                <p class="text-muted">
+                    I specialize in Python, Flask, JavaScript, and modern web
+                    technologies. I believe in writing clean, maintainable code
+                    and creating user-friendly interfaces.
+                </p>
+                {% endif %}
+
+                <!-- Skills Badges -->
+                <div class="mt-4">
+                    <h5 class="fw-bold mb-3">Skills &amp; Technologies</h5>
+                    <span class="badge rounded-pill bg-primary me-1 mb-2 px-3 py-2">Python</span>
+                    <span class="badge rounded-pill bg-primary me-1 mb-2 px-3 py-2">Flask</span>
+                    <span class="badge rounded-pill bg-primary me-1 mb-2 px-3 py-2">JavaScript</span>
+                    <span class="badge rounded-pill bg-primary me-1 mb-2 px-3 py-2">HTML5</span>
+                    <span class="badge rounded-pill bg-primary me-1 mb-2 px-3 py-2">CSS3</span>
+                    <span class="badge rounded-pill bg-primary me-1 mb-2 px-3 py-2">Bootstrap</span>
+                    <span class="badge rounded-pill bg-primary me-1 mb-2 px-3 py-2">SQLite</span>
+                    <span class="badge rounded-pill bg-primary me-1 mb-2 px-3 py-2">Git</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
